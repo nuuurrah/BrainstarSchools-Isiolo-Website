@@ -1,6 +1,6 @@
 import Icon from '../components/Icon.jsx'
 import PageTitle from '../components/PageTitle.jsx'
-import { activities, day } from '../data/site.js'
+import { activities, day, images } from '../data/site.js'
 
 export default function SchoolLife() {
   return (
@@ -14,6 +14,16 @@ export default function SchoolLife() {
           ))}
         </div>
       </section>
+      {images.gallery.length > 0 && (
+        <section className="band">
+          <h2>Photos</h2>
+          <div className="gallery">
+            {images.gallery.map((g) => (
+              <figure key={g.src}><img src={g.src} alt={g.caption} loading="lazy" /><figcaption>{g.caption}</figcaption></figure>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="band teal">
         <h2>A day at school</h2>
         <ol className="day">

@@ -14,6 +14,18 @@ export const school = {
   hours: 'Monday to Friday, 8:00 am to 4:30 pm',
 }
 
+// PHOTOS: put the files in the public/images folder, then write their names here.
+// Example: hero: './images/school-gate.jpg'
+// Leave a slot empty ('') to keep the drawing or star.
+export const images = {
+  logo: '',
+  hero: '',
+  heroAlt: 'Brainstar Schools, Isiolo', // describes the hero photo for blind visitors
+  // Shown on the School life page. Add one line per photo:
+  // { src: './images/sports-day.jpg', caption: 'Sports day' },
+  gallery: [],
+}
+
 export const levels = [
   { name: 'Pre-primary', ages: 'Ages 3 to 5', classes: 'Playgroup, PP1 and PP2', text: 'Songs, stories, play and first letters. Children learn to share, listen and ask questions.', subjects: ['Language activities', 'Number work', 'Creative play', 'Environment'] },
   { name: 'Lower primary', ages: 'Ages 6 to 8', classes: 'Grades 1 to 3', text: 'Reading fluently and counting confidently come first, with plenty of hands-on work.', subjects: ['English', 'Kiswahili', 'Mathematics', 'Religious education', 'Creative activities'] },

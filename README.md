@@ -11,9 +11,10 @@ npm run dev
 
 | To change | Edit |
 | --- | --- |
-| Any wording, contacts, news, term activities | `src/data/site.js` |
-| Colours | the top of `src/styles.css` |
-| Logo | `src/components/Logo.jsx` and `public/favicon.svg` |
-| Front-page picture | `src/components/HeroScene.jsx` |
+| Contacts, wording, classes, news, clubs, timetable, fees and questions | `src/data/site.js` |
+| Logo and photos | Put files in `public/images`, then name them under `images` in `src/data/site.js` |
+| Colours and fonts | The THEME block at the top of `src/styles.css` |
+| Loading a new font | The Google Fonts link in `index.html` |
+| Browser tab title and icon | `index.html` and `public/favicon.svg` |
 
 The enquiry form is not connected to anything yet: see `src/components/EnquiryForm.jsx`.

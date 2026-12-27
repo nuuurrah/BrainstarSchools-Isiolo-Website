@@ -1,5 +1,7 @@
 // Morning in Isiolo: Mount Kenya on the horizon, acacias, and the school.
-// Replace with a real photo of the school when one is available.
+// To show a photo instead, set images.hero in src/data/site.js.
+import { images } from '../data/site.js'
+
 function Acacia({ x, y, s }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -17,10 +19,10 @@ function Child({ x, y, shirt, skin, s = 1 }) {
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx="10" cy="1" rx="26" ry="4" fill="#a84a22" opacity=".5" />
       <path d="M-8-26h6L-3 0h-6zM3-26h6L10 0H4z" fill={skin} />
-      <path d="M-11-44h23l2 22h-27z" fill="#5a1846" />
+      <path d="M-11-44h23l2 22h-27z" fill="var(--main)" />
       <path d="M-11-66q12-8 23 0l3 24h-29z" fill={shirt} />
       <path d="M-11-64l-9 22M12-64l12-16" stroke={skin} strokeWidth="6" strokeLinecap="round" />
-      <rect x="-16" y="-62" width="8" height="20" rx="3" fill="#0f7f86" />
+      <rect x="-16" y="-62" width="8" height="20" rx="3" fill="var(--second)" />
       <circle cx="1" cy="-80" r="12" fill={skin} />
       <path d="M-11-81a12 12 0 0 1 24 0q-12-7-24 0z" fill="#26131a" />
     </g>
@@ -28,12 +30,13 @@ function Child({ x, y, shirt, skin, s = 1 }) {
 }
 
 export default function HeroScene() {
+  if (images.hero) return <img className="hero-photo" src={images.hero} alt={images.heroAlt} />
   return (
     <svg className="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Children walking to school in the morning, with acacia trees and Mount Kenya behind">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffb81c" />
-          <stop offset="1" stopColor="#ffe3a3" />
+          <stop offset="0" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="color-mix(in srgb, var(--accent) 40%, white)" />
         </linearGradient>
         <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ee9a4d" />
@@ -53,25 +56,25 @@ export default function HeroScene() {
         <path d="M850 482h500l70 26H880z" fill="#a84a22" opacity=".45" />
         <rect x="850" y="352" width="490" height="132" fill="#fff6e6" />
         <rect x="850" y="352" width="490" height="22" fill="#e6cdb4" />
-        <path d="M826 356l34-58h470l34 58z" fill="#5a1846" />
+        <path d="M826 356l34-58h470l34 58z" fill="var(--main)" />
         <path d="M826 356l5-9h528l5 9z" fill="#3b0d2d" />
         <path d="M1025 484V292l70-56 70 56v192z" fill="#fff6e6" />
         <path d="M1130 264l35 28v192h-35z" fill="#ecd6bf" />
-        <path d="M1008 300l87-72 87 72-10 12-77-62-77 62z" fill="#0f7f86" />
-        <path d="M1095 284l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#ffb81c" />
-        <path d="M1068 484v-88a27 27 0 0 1 54 0v88z" fill="#0f7f86" />
+        <path d="M1008 300l87-72 87 72-10 12-77-62-77 62z" fill="var(--second)" />
+        <path d="M1095 284l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="var(--accent)" />
+        <path d="M1068 484v-88a27 27 0 0 1 54 0v88z" fill="var(--second)" />
         <path d="M1095 370v114" stroke="#0a5a60" strokeWidth="3" />
         {[880, 950, 1192, 1262].map((x) => (
           <g key={x}>
-            <rect x={x} y="394" width="50" height="46" fill="#0f7f86" />
+            <rect x={x} y="394" width="50" height="46" fill="var(--second)" />
             <path d={`M${x} 440l26-46h14l-26 46z`} fill="#6cc3c4" />
             <path d={`M${x + 25} 394v46`} stroke="#fff6e6" strokeWidth="4" />
           </g>
         ))}
-        <rect x="850" y="462" width="175" height="22" fill="#0f7f86" />
-        <rect x="1165" y="462" width="175" height="22" fill="#0f7f86" />
+        <rect x="850" y="462" width="175" height="22" fill="var(--second)" />
+        <rect x="1165" y="462" width="175" height="22" fill="var(--second)" />
         <path d="M806 484V250" stroke="#4a1f2a" strokeWidth="5" />
-        <path d="M808 252q24-10 44 0t38 0v42q-20 8-40 0t-42 0z" fill="#0f7f86" />
+        <path d="M808 252q24-10 44 0t38 0v42q-20 8-40 0t-42 0z" fill="var(--second)" />
       </g>
       <path d="M1066 484h58c10 50-90 80-300 136H520c260-40 520-80 546-136z" fill="#f6c98d" />
       <Child x={905} y={556} shirt="#fff" skin="#6b3a26" s={1.15} />
